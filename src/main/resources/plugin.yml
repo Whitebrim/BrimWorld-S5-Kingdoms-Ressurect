@@ -1,0 +1,29 @@
+name: KingdomsResurrect
+version: ${project.version}
+main: su.brim.kdr.KingdomsResurrect
+api-version: '1.21'
+folia-supported: true
+description: Система могил для королевств - сохранение лута после смерти
+
+authors:
+  - Brim
+
+softdepend:
+  - KingdomsAddon
+
+commands:
+  kdr:
+    description: Админские команды для управления могилами
+    usage: /kdr <create|remove|tp|info|reload|textOffset> [args]
+    permission: kdr.admin
+  grave:
+    description: Информация о вашей могиле
+    usage: /grave
+
+permissions:
+  kdr.admin:
+    description: Доступ к админским командам
+    default: op
+  kdr.use:
+    description: Возможность использовать могилы
+    default: true

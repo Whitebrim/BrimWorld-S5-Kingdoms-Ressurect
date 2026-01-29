@@ -1,0 +1,97 @@
+# KingdomsResurrect Configuration
+# Конфигурация плагина могил
+
+# Стоимость покупки могилы
+# Можно указать один или два ингредиента
+grave-cost:
+  ingredient1:
+    material: DIAMOND
+    amount: 10
+  # Раскомментируйте для второго ингредиента:
+  # ingredient2:
+  #   material: EMERALD
+  #   amount: 5
+
+# Относительное смещение текста по умолчанию (X Y Z)
+default-text-offset:
+  x: 0.5
+  y: 1.5
+  z: 0.5
+
+# Сообщения (поддержка цветовых кодов & и HEX #RRGGBB)
+messages:
+  prefix: "&8[&6Могила&8] &r"
+  
+  # Админские сообщения
+  grave-created: "&aМогила для королевства &e%kingdom% &aуспешно создана!"
+  grave-removed: "&cМогила удалена."
+  grave-not-found: "&cВы не смотрите на могилу."
+  not-shulker: "&cВы должны смотреть на шалкер!"
+  grave-already-exists: "&cЭтот шалкер уже является могилой."
+  cannot-break-grave: "&cВы не можете сломать могилу! Используйте &e/kdr remove"
+  player-not-found: "&cИгрок не найден."
+  player-no-grave: "&cУ игрока &e%player% &cнет могилы."
+  teleported: "&aВы телепортированы к могиле игрока &e%player%&a."
+  config-reloaded: "&aКонфигурация перезагружена!"
+  text-offset-set: "&aСмещение текста установлено: &e%x% %y% %z%"
+  invalid-offset: "&cНеверный формат смещения! Используйте: /kdr textOffset <x> <y> <z>"
+  
+  # Информация о могиле (админ)
+  info-header: "&6=== Информация о могиле игрока %player% ==="
+  info-no-grave: "&7Могила: &cОтсутствует"
+  info-grave-location: "&7Локация: &e%x% %y% %z%"
+  info-grave-state: "&7Статус: %state%"
+  info-items-count: "&7Предметов в могиле: &e%count%"
+  
+  # Список могил королевства
+  list-header: "&6=== Могилы королевства %kingdom% (стр. %page%/%pages%) ==="
+  list-entry: "&7%num%. &e%x% %y% %z% &7- %state% %owner%"
+  list-no-graves: "&7В этом королевстве нет могил."
+  list-click-to-tp: "&8[Клик для ТП]"
+  list-footer: "&7Страница %page% из %pages%"
+  
+  # Состояния могилы
+  state-free: "&aСвободна"
+  state-occupied: "&eЗанята"
+  state-used: "&cИспользована"
+  
+  # Сообщения для игроков
+  grave-purchased: "&aВы приобрели могилу! Координаты: &e%x% %y% %z%"
+  grave-purchase-failed: "&cНе удалось приобрести могилу."
+  wrong-kingdom: "&cЭта могила предназначена для королевства &e%kingdom%&c!"
+  already-have-grave: "&cУ вас уже есть могила!"
+  not-enough-items: "&cНедостаточно предметов для покупки!"
+  
+  # Команда /grave
+  your-grave-info: "&6=== Ваша могила ==="
+  your-grave-location: "&7Локация: &e%x% %y% %z%"
+  your-grave-state: "&7Статус: %state%"
+  your-grave-items: "&7Предметов: &e%count%"
+  no-grave: "&cУ вас нет могилы."
+  
+  # Смерть и воскрешение
+  items-saved: "&aВаши вещи сохранены в могиле!"
+  items-not-saved-no-grave: "&cУ вас нет могилы - вещи потеряны!"
+  items-not-saved-grave-used: "&cВаша могила уже использована - вещи потеряны!"
+  grave-now-free: "&aВаша могила снова свободна для покупки."
+  
+  # Доступ к могиле
+  not-your-grave: "&cЭто не ваша могила!"
+  grave-empty: "&7Могила пуста."
+  
+  # Text Display форматы
+  display-free: "&a✦ Свободна ✦"
+  display-occupied: "&e✦ %player% ✦"
+  display-used: "&c✦ %player% (лут) ✦"
+
+# Название торговли при покупке могилы
+trade-title: "Могила"
+
+# Название предмета-чека при покупке
+receipt-name: "&6Свидетельство о могиле"
+receipt-lore:
+  - "&7Координаты могилы:"
+  - "&e%x%, %y%, %z%"
+
+# Количество могил на страницу в /kdr list
+graves-per-page: 10
