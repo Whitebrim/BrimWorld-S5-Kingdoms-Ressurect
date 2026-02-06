@@ -6,6 +6,7 @@ import su.brim.kdr.commands.KdrCommand;
 import su.brim.kdr.config.ConfigManager;
 import su.brim.kdr.data.GraveManager;
 import su.brim.kdr.listeners.BlockListener;
+import su.brim.kdr.listeners.ChunkLoadListener;
 import su.brim.kdr.listeners.GraveInteractListener;
 import su.brim.kdr.listeners.InventoryListener;
 import su.brim.kdr.listeners.PlayerDeathListener;
@@ -55,6 +56,7 @@ public class KingdomsResurrect extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new PlayerDeathListener(this), this);
         getServer().getPluginManager().registerEvents(new InventoryListener(this), this);
         getServer().getPluginManager().registerEvents(new BlockListener(this), this);
+        getServer().getPluginManager().registerEvents(new ChunkLoadListener(this), this);
         
         getLogger().info("KingdomsResurrect v" + getDescription().getVersion() + " успешно запущен!");
     }
@@ -93,6 +95,8 @@ public class KingdomsResurrect extends JavaPlugin {
     public void reload() {
         reloadConfig();
         configManager = new ConfigManager(this);
+        graveManager.removeAllTextDisplays();
         graveManager.loadGraves();
+        graveManager.createAllTextDisplays();
     }
 }

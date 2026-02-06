@@ -85,13 +85,43 @@ public class GraveManager {
     }
     
     /**
-     * Создаёт все TextDisplay при включении плагина
+     * Создаёт TextDisplay для могил в уже загруженных чанках при включении плагина.
+     * Остальные будут созданы через ChunkLoadListener при загрузке чанков.
      */
     public void createAllTextDisplays() {
+        int created = 0;
         for (Grave grave : graves.values()) {
+            Location loc = grave.getLocation();
+            World world = loc.getWorld();
+            if (world != null && world.isChunkLoaded(loc.getBlockX() >> 4, loc.getBlockZ() >> 4)) {
+                createTextDisplay(grave);
+                created++;
+            }
+        }
+        plugin.getLogger().info("Создано " + created + "/" + graves.size() + " Text Display (остальные будут созданы при загрузке чанков).");
+    }
+
+    /**
+     * Создаёт TextDisplay для могилы, если он ещё не существует.
+     * Вызывается из ChunkLoadListener при загрузке чанка.
+     */
+    public void ensureTextDisplay(Grave grave) {
+        UUID existingDisplayId = textDisplays.get(grave.getGraveId());
+
+        if (existingDisplayId != null) {
+            // Проверяем что энтити ещё живо
+            Location loc = grave.getTextDisplayLocation();
+            Bukkit.getRegionScheduler().execute(plugin, loc, () -> {
+                Entity entity = Bukkit.getEntity(existingDisplayId);
+                if (entity == null || entity.isDead()) {
+                    // Энтити пропало — пересоздаём
+                    textDisplays.remove(grave.getGraveId());
+                    createTextDisplay(grave);
+                }
+            });
+        } else {
             createTextDisplay(grave);
         }
-        plugin.getLogger().info("Создано " + graves.size() + " Text Display.");
     }
     
     /**
